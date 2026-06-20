@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ИМПУЛЬС">
+    <title>ИМПУЛЬС — Баскетбол</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+        *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+        :root{--bg:#0a0a0f;--bg2:#12122a;--bg3:#1a1a3a;--border:#1e1e3a;--text:#e8e8f0;--muted:#5a5a8a;--muted2:#3a3a5a;--accent:#7c6eff;--accent-bg:#7c6eff22;}
+        .theme-dark{--bg:#0a0a0f;--bg2:#12122a;--bg3:#1a1a3a;--border:#1e1e3a;--text:#e8e8f0;--muted:#5a5a8a;--muted2:#3a3a5a;--accent:#7c6eff;--accent-bg:#7c6eff22;}
+        .theme-green{--bg:#071410;--bg2:#0e2318;--bg3:#163020;--border:#1a3a28;--text:#e0f5ec;--muted:#4a8a6a;--muted2:#2a4a3a;--accent:#22c55e;--accent-bg:#22c55e22;}
+        .theme-orange{--bg:#120a00;--bg2:#1e1200;--bg3:#2a1a00;--border:#3a2200;--text:#fff0e0;--muted:#8a6a2a;--muted2:#4a3a1a;--accent:#f97316;--accent-bg:#f9731622;}
+        .theme-red{--bg:#120008;--bg2:#200010;--bg3:#2a0018;--border:#3a0020;--text:#ffe0f0;--muted:#8a2a5a;--muted2:#4a1a3a;--accent:#f43f5e;--accent-bg:#f43f5e22;}
+        .theme-blue{--bg:#00080f;--bg2:#001220;--bg3:#001a2a;--border:#002240;--text:#e0f0ff;--muted:#2a6a8a;--muted2:#1a3a5a;--accent:#38bdf8;--accent-bg:#38bdf822;}
+        .theme-white{--bg:#f4f4f8;--bg2:#ffffff;--bg3:#eeeef8;--border:#d8d8e8;--text:#1a1a2a;--muted:#7a7a9a;--muted2:#b8b8d0;--accent:#7c6eff;--accent-bg:#7c6eff15;}
+        .theme-white .btn{color:#1a1a2a;}
+        .theme-white .btn-success{color:#fff;}
+        body{background:var(--bg);min-height:100vh;color:var(--text);font-family:'Space Grotesk',sans-serif;padding-bottom:90px;transition:background .3s,color .3s;}
+        .header{background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 100%);padding:54px 20px 16px;border-bottom:1px solid var(--border);}
+        .logo{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+        .title{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-0.5px;}
+        .title span{color:var(--accent);}
+        .acc-bar{margin-top:14px;display:flex;align-items:center;gap:12px;}
+        .acc-num{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;line-height:1;}
+        .acc-label{font-size:11px;color:var(--muted);letter-spacing:1px;line-height:1.6;}
+        .acc-sub{font-size:10px;color:var(--muted2);}
+        .tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:10;overflow-x:auto;}
+        .tab{flex:1;min-width:60px;padding:12px 8px;text-align:center;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+        .tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+        .page{display:none;padding:20px;}
+        .page.active{display:block;}
+        .card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:12px;}
+        .card-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+        .card-title .match-num{font-size:10px;color:var(--accent);background:var(--accent-bg);padding:2px 10px;border-radius:10px;}
+        .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+        .inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;outline:none;transition:border .2s;}
+        .inp:focus{border-color:var(--accent);}
+        .inp::placeholder{color:var(--muted2);font-size:13px;}
+        .inp-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a8a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer;}
+        .label{font-size:11px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;}
+        .field{margin-bottom:12px;}
+        .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+        .q-block{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;}
+        .q-label{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;}
+        .q-inputs{display:flex;gap:6px;}
+        .q-inp{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;text-align:center;outline:none;width:100%;}
+        .q-inp:focus{border-color:var(--accent);}
+        .q-inp::placeholder{color:var(--muted2);font-size:11px;}
+        .preview{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--accent-bg);border-radius:12px;padding:18px;margin:16px 0;display:none;}
+        .preview.show{display:block;}
+        .preview-label{font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:14px;}
+        .preview-main{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+        .preview-total{font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;color:var(--text);}
+        .preview-bet{padding:8px 16px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;}
+        .bet-tm{background:#1a3a2a;color:#4ade80;border:1px solid #4ade8044;}
+        .bet-tb{background:#3a1a1a;color:#f87171;border:1px solid #f8717144;}
+        .vars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+        .var-box{background:var(--bg);border-radius:8px;padding:10px;text-align:center;}
+        .var-val{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);font-weight:700;}
+        .var-lbl{font-size:9px;color:var(--muted);margin-top:3px;letter-spacing:1px;}
+        .half2-row{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+        .half2-label{font-size:11px;color:var(--muted);}
+        .half2-val{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text);}
+        .btn{width:100%;padding:16px;background:var(--accent);border:none;border-radius:10px;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:opacity .2s;}
+        .btn:disabled{opacity:.3;cursor:default;}
+        .btn:active{opacity:.8;}
+        .btn-sm{padding:8px 14px;width:auto;font-size:12px;}
+        .btn-success{background:#22c55e;}
+        .btn-warning{background:#facc15;color:#1a1a2a;}
+        .match-tabs{display:flex;gap:8px;margin-bottom:12px;}
+        .match-tab{flex:1;padding:10px;text-align:center;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;}
+        .match-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+        .match-tab:hover:not(.active){border-color:var(--accent);}
+        .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+        .stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+        .stat-val{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);}
+        .stat-lbl{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:1px;}
+        .streak-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+        .streak-label{font-size:11px;color:var(--muted);}
+        .streak-val{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;}
+        .chart-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;}
+        .chart-title{font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:12px;}
+        .chart-bars{display:flex;align-items:flex-end;gap:3px;height:80px;}
+        .chart-bar{flex:1;border-radius:3px 3px 0 0;min-width:4px;transition:height .3s;}
+        .chart-labels{display:flex;gap:3px;margin-top:4px;}
+        .chart-lbl{flex:1;font-size:8px;color:var(--muted2);text-align:center;}
+        .dist-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+        .dist-label{font-size:11px;color:var(--muted);width:30px;}
+        .dist-bar-wrap{flex:1;background:var(--bg);border-radius:4px;height:18px;overflow:hidden;}
+        .dist-bar{height:100%;border-radius:4px;transition:width .5s;}
+        .dist-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);width:40px;text-align:right;}
+        .search-inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:14px;outline:none;margin-bottom:12px;}
+        .search-inp:focus{border-color:var(--accent);}
+        .match-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;}
+        .match-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+        .match-teams{font-size:13px;font-weight:600;color:var(--text);}
+        .match-league-badge{font-size:9px;color:var(--accent);background:var(--accent-bg);padding:2px 8px;border-radius:4px;}
+        .match-formula-badge{font-size:9px;color:var(--muted2);background:var(--bg);padding:2px 8px;border-radius:4px;margin-left:4px;}
+        .match-date{font-size:10px;color:var(--muted);}
+        .btn-del{background:none;border:none;color:var(--muted2);font-size:16px;cursor:pointer;padding:0 4px;}
+        .btn-del:active{color:#f87171;}
+        .match-nums{display:flex;gap:6px;margin-bottom:10px;}
+        .mnum{flex:1;background:var(--bg);border-radius:8px;padding:7px;text-align:center;}
+        .mnum-val{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--text);}
+        .mnum-lbl{font-size:8px;color:var(--muted);margin-top:2px;}
+        .match-bet-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .mbadge{padding:6px 12px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;white-space:nowrap;}
+        .result-inp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;outline:none;min-width:80px;}
+        .result-inp:focus{border-color:var(--accent);}
+        .correct{color:#4ade80;font-size:20px;}
+        .wrong{color:#f87171;font-size:20px;}
+        .pending{color:var(--muted);font-size:11px;}
+        .miss-badge{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--bg);padding:3px 7px;border-radius:4px;}
+        .empty{text-align:center;padding:60px 20px;color:var(--muted2);font-size:14px;line-height:2;}
+        .formula-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:10px;}
+        .formula-title{font-size:10px;color:var(--accent);letter-spacing:2px;margin-bottom:8px;}
+        .formula-text{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);line-height:1.9;white-space:pre-line;}
+        .footer-note{text-align:center;color:var(--muted2);font-size:11px;padding:10px 0;}
+        .btn-export{width:100%;padding:14px;background:transparent;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:16px;}
+        .export-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;display:none;}
+        .export-box.show{display:block;}
+        .export-text{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;white-space:pre-wrap;word-break:break-all;}
+        .btn-copy{width:100%;padding:12px;background:#4ade8022;border:1px solid #4ade8044;border-radius:8px;color:#4ade80;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;}
+        .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+        .theme-btn{padding:12px 8px;border-radius:10px;border:2px solid transparent;cursor:pointer;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;transition:all .2s;}
+        .theme-btn.active{border-color:var(--accent);}
+        .theme-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;}
+        .t-dark .theme-dot{background:linear-gradient(135deg,#0a0a0f,#7c6eff);}
+        .t-green .theme-dot{background:linear-gradient(135deg,#071410,#22c55e);}
+        .t-orange .theme-dot{background:linear-gradient(135deg,#120a00,#f97316);}
+        .t-red .theme-dot{background:linear-gradient(135deg,#120008,#f43f5e);}
+        .t-blue .theme-dot{background:linear-gradient(135deg,#00080f,#38bdf8);}
+        .t-white .theme-dot{background:linear-gradient(135deg,#f4f4f8,#7c6eff);}
+        .t-dark{background:#12122a;color:#e8e8f0;}
+        .t-green{background:#0e2318;color:#e0f5ec;}
+        .t-orange{background:#1e1200;color:#fff0e0;}
+        .t-red{background:#200010;color:#ffe0f0;}
+        .t-blue{background:#001220;color:#e0f0ff;}
+        .t-white{background:#ffffff;color:#1a1a2a;border:1px solid #ddd;}
+        .learn-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin:16px 0 12px;display:none;}
+        .learn-box.show{display:block;}
+        .learn-title{font-size:10px;letter-spacing:2px;color:var(--accent);margin-bottom:8px;}
+        .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+        .learn-item{background:var(--bg2);border-radius:6px;padding:8px;text-align:center;}
+        .learn-val{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--text);}
+        .learn-lbl{font-size:8px;color:var(--muted);margin-top:2px;}
+        .btn-download{display:inline-block;width:auto;padding:12px 24px;background:var(--bg2);border:2px solid var(--accent);border-radius:10px;color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;margin:8px auto 0;transition:.2s;}
+        .btn-download:hover{background:var(--accent);color:#fff;}
+        .center{text-align:center;}
+        .sound-toggle{display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px 14px;border-radius:8px;border:1px solid var(--border);margin-bottom:14px;}
+        .sound-toggle label{font-size:12px;color:var(--muted);cursor:pointer;}
+        .sound-toggle input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;}
+        .sound-badge{font-size:10px;color:var(--muted2);margin-left:auto;}
+        .multi-line-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:2px solid var(--border);}
+        .multi-item{background:var(--bg);border-radius:12px;padding:14px 12px;text-align:center;border:1px solid var(--border);transition:all .3s ease;position:relative;overflow:hidden;}
+        .multi-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--muted2);transition:background .4s ease;}
+        .multi-item.main{border-color:var(--accent);background:var(--accent-bg);}
+        .multi-item.main::before{background:var(--accent);}
+        .multi-item:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 4px 20px rgba(124,110,255,0.1);}
+        .multi-header{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;}
+        .multi-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--muted2);color:var(--text);letter-spacing:.5px;}
+        .multi-badge.low{background:#1a3a5a;color:#38bdf8;}
+        .multi-badge.high{background:#3a1a3a;color:#f472b6;}
+        .multi-badge.main-badge{background:var(--accent);color:#fff;font-size:11px;}
+        .multi-line-label{font-size:10px;color:var(--muted);letter-spacing:.5px;}
+        .multi-bet{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;margin:4px 0 6px;transition:color .3s ease;}
+        .multi-bet.tm{color:#4ade80;}
+        .multi-bet.tb{color:#f87171;}
+        .multi-conf{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:8px;}
+        .conf-dot{width:8px;height:8px;border-radius:50%;display:inline-block;transition:background .4s ease;}
+        .conf-dot.high{background:#4ade80;box-shadow:0 0 12px rgba(74,222,128,0.4);}
+        .conf-dot.medium{background:#facc15;box-shadow:0 0 12px rgba(250,204,21,0.4);}
+        .conf-dot.low{background:#f87171;box-shadow:0 0 12px rgba(248,113,113,0.4);}
+        .multi-bar-wrap{width:100%;height:4px;background:var(--bg2);border-radius:4px;overflow:hidden;}
+        .multi-bar{height:100%;border-radius:4px;transition:width .6s cubic-bezier(0.34,1.56,0.64,1);}
+        .multi-bar.high{background:linear-gradient(90deg,#4ade80,#22c55e);}
+        .multi-bar.medium{background:linear-gradient(90deg,#facc15,#eab308);}
+        .multi-bar.low{background:linear-gradient(90deg,#f87171,#ef4444);}
+        .league-setting{display:flex;align-items:center;gap:12px;background:var(--bg);padding:10px 14px;border-radius:8px;border:1px solid var(--border);flex-wrap:wrap;}
+        .league-setting label{font-size:12px;color:var(--muted);white-space:nowrap;}
+        .league-setting input{width:70px;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;text-align:center;outline:none;}
+        .league-setting input:focus{border-color:var(--accent);}
+        .league-setting .hint{font-size:9px;color:var(--muted2);}
+        .preset-section{margin-bottom:12px;}
+        .preset-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:8px;}
+        .preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+        .preset-btn{padding:10px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center;}
+        .preset-btn.active{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);}
+        .preset-btn:hover:not(.active){border-color:var(--muted2);}
+        .preset-btn .emoji{font-size:16px;display:block;margin-bottom:2px;}
+        .preset-btn .label{font-size:9px;display:block;color:var(--muted2);font-weight:400;}
+        .formula-editor{display:flex;flex-direction:column;gap:10px;}
+        .formula-row{display:flex;align-items:center;gap:10px;background:var(--bg);padding:8px 12px;border-radius:8px;flex-wrap:wrap;}
+        .formula-row label{font-size:12px;color:var(--muted);min-width:60px;font-weight:600;}
+        .formula-row select{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:12px;outline:none;flex:1;min-width:120px;}
+        .formula-row select:focus{border-color:var(--accent);}
+        .formula-row input[type="number"]{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;outline:none;width:70px;}
+        .formula-row input[type="number"]:focus{border-color:var(--accent);}
+        .formula-row .hint{font-size:9px;color:var(--muted2);margin-left:auto;}
+        .formula-display{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);background:var(--bg);padding:14px 16px;border-radius:8px;border:1px solid var(--border);line-height:1.8;word-break:break-word;}
+        .formula-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:10px;}
+        .formula-stat-card{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px;text-align:center;}
+        .formula-stat-name{font-size:9px;color:var(--muted);}
+        .formula-stat-value{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--text);}
+        .formula-stat-value.good{color:#4ade80;}
+        .formula-stat-value.bad{color:#f87171;}
+        .formula-stat-value.mid{color:#facc15;}
+        .custom-league-fields{display:none;margin-top:8px;padding:12px;background:var(--bg);border-radius:8px;border:1px solid var(--border);}
+        .league-stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+        .league-stat-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;}
+        .league-stat-name{font-size:12px;font-weight:600;color:var(--text);}
+        .league-stat-detail{font-size:9px;color:var(--muted);margin-top:2px;}
+        .league-stat-detail span{color:var(--text);font-weight:600;}
+      
+        /* EDIT MODE */
+        .edit-mode .match-nums .mnum-val{color:var(--muted2);}
+        .edit-mode .match-bet-row .mbadge{opacity:.4;}
+        .edit-overlay{background:var(--bg);border-radius:8px;padding:12px;margin:10px 0;border:2px solid var(--accent);}
+        .edit-overlay .inp{font-size:13px;padding:8px 10px;}
+        .edit-overlay .q-inp{font-size:13px;padding:6px;}
+        .edit-overlay .row2{gap:6px;}
+        .edit-overlay .field{margin-bottom:6px;}
+        .edit-actions{display:flex;gap:8px;margin-top:10px;}
+        .edit-actions .btn{flex:1;}
+        @media (max-width:600px){.multi-line-grid{grid-template-columns:1fr;gap:8px;}.multi-item{padding:12px;}.multi-bet{font-size:16px;}.preset-grid{grid-template-columns:repeat(2,1fr);}.formula-row{flex-direction:column;align-items:stretch;}.formula-row label{min-width:auto;}.formula-row select{min-width:auto;}.vars{grid-template-columns:repeat(3,1fr);}.match-bet-row{flex-direction:column;align-items:stretch;}.edit-actions{flex-direction:column;}}
+    </style>
+</head>
+<body class="theme-dark">
+
+<div class="header">
+    <div class="logo">BASKETBALL · ANALYTICS</div>
+    <div class="title">ФОРМУЛА <span>ИМПУЛЬС</span></div>
+    <div class="acc-bar">
+        <div class="acc-num" id="accNum" style="color:var(--muted2)">—</div>
+        <div>
+            <div class="acc-label">ТОЧНОСТЬ ФОРМУЛЫ</div>
+            <div class="acc-sub" id="accSub">нет данных</div>
+        </div>
+    </div>
+</div>
+
+<div class="tabs">
+    <div class="tab active" onclick="switchTab('input')">Ввод</div>
+    <div class="tab" onclick="switchTab('history')">История</div>
+    <div class="tab" onclick="switchTab('stats')">Аналитика</div>
+    <div class="tab" onclick="switchTab('formula')">Формула</div>
+    <div class="tab" onclick="switchTab('settings')">Тема</div>
+</div>
+
+<!-- INPUT -->
+<div class="page active" id="page-input">
+    <div class="match-tabs">
+        <div class="match-tab active" data-match="0" onclick="switchMatch(0)">🏀 Матч 1</div>
+        <div class="match-tab" data-match="1" onclick="switchMatch(1)">🏀 Матч 2</div>
+    </div>
+
+    <!-- Матч 1 -->
+    <div class="match-container" data-match="0">
+        <div class="card">
+            <div class="card-title">Команды и лига <span class="match-num">МАТЧ 1</span></div>
+            <div class="row2">
+                <div class="field"><div class="label">КОМАНДА А</div><input class="inp match-input" data-match="0" data-field="teamA" placeholder="Название"></div>
+                <div class="field"><div class="label">КОМАНДА Б</div><input class="inp match-input" data-match="0" data-field="teamB" placeholder="Название"></div>
+            </div>
+            <div class="field">
+                <div class="label">ЛИГА / ТУРНИР</div>
+                <select class="inp inp-select match-input" data-match="0" data-field="league" onchange="onLeagueChange(0)">
+                    <option value="NBA">🇺🇸 НБА</option>
+                    <option value="Euroleague">🇪🇺 Евролига</option>
+                    <option value="China">🇨🇳 Китай (CBA)</option>
+                    <option value="Spain">🇪🇸 Испания (ACB)</option>
+                    <option value="Turkey">🇹🇷 Турция (BSL)</option>
+                    <option value="Greece">🇬🇷 Греция (GBL)</option>
+                    <option value="Adriatic">🇧🇦 Адриатика (ABA)</option>
+                    <option value="France">🇫🇷 Франция (LNB)</option>
+                    <option value="Germany">🇩🇪 Германия (BBL)</option>
+                    <option value="Australia">🇦🇺 Австралия (NBL)</option>
+                    <option value="custom">✏️ Своя лига</option>
+                </select>
+            </div>
+            <div class="custom-league-fields" id="customLeague0">
+                <div class="row2">
+                    <div class="field"><div class="label">НАЗВАНИЕ ЛИГИ</div><input class="inp match-input" data-match="0" data-field="customLeagueName" placeholder="например: Венгрия"></div>
+                    <div class="field"><div class="label">СРЕДНИЙ ТОТАЛ (μ)</div><input class="inp match-input" data-match="0" data-field="customLeagueAvg" placeholder="например 90" inputmode="decimal"></div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">Счёт по четвертям <span class="match-num">1-я половина</span></div>
+            <div class="q-grid">
+                <div class="q-block">
+                    <div class="q-label">Q1</div>
+                    <div class="q-inputs">
+                        <input class="q-inp match-input" data-match="0" data-field="q1a" placeholder="А" inputmode="numeric" oninput="calcPreview(0)">
+                        <input class="q-inp match-input" data-match="0" data-field="q1b" placeholder="Б" inputmode="numeric" oninput="calcPreview(0)">
+                    </div>
+                </div>
+                <div class="q-block">
+                    <div class="q-label">Q2</div>
+                    <div class="q-inputs">
+                        <input class="q-inp match-input" data-match="0" data-field="q2a" placeholder="А" inputmode="numeric" oninput="calcPreview(0)">
+                        <input class="q-inp match-input" data-match="0" data-field="q2b" placeholder="Б" inputmode="numeric" oninput="calcPreview(0)">
+                    </div>
+                </div>
+            </div>
+            <div class="field"><div class="label">ЛИНИЯ ТОТАЛА</div><input class="inp match-input" data-match="0" data-field="line" placeholder="например 98.5" inputmode="decimal" oninput="calcPreview(0)"></div>
+        </div>
+        <div class="preview" id="preview0">
+            <div class="preview-label" id="previewLabel0">📊 ПРОГНОЗ ИМПУЛЬС</div>
+            <div class="preview-main">
+                <div>
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px">ИТОГ МАТЧА</div>
+                    <div class="preview-total" id="p-total0">—</div>
+                    <div class="half2-row">
+                        <span class="half2-label">2-я пол.</span>
+                        <span class="half2-val" id="p-half2-0">—</span>
+                    </div>
+                </div>
+                <div class="preview-bet" id="p-bet0">—</div>
+            </div>
+            <div class="vars">
+                <div class="var-box"><div class="var-val" id="p-alpha0">—</div><div class="var-lbl">α ТЕМП</div></div>
+                <div class="var-box"><div class="var-val" id="p-delta0">—</div><div class="var-lbl">δ РАЗГОН</div></div>
+                <div class="var-box"><div class="var-val" id="p-press0">—</div><div class="var-lbl">P ДАВЛЕНИЕ</div></div>
+                <div class="var-box"><div class="var-val" id="p-formula0" style="font-size:11px;">—</div><div class="var-lbl">ФОРМУЛА</div></div>
+                <div class="var-box"><div class="var-val" id="p-extra0" style="font-size:12px;color:var(--muted2);">—</div><div class="var-lbl">ДОП. ПАРАМЕТР</div></div>
+            </div>
+            <div class="multi-line-grid" id="multiLineGrid0">
+                <div class="multi-item" id="multiItem1-0">
+                    <div class="multi-header"><span class="multi-badge low">−2</span><span class="multi-line-label">Линия</span></div>
+                    <div class="multi-bet" id="ml1-0">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot1-0"></span><span id="mc1-0">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar1-0" style="width:0%"></div></div>
+                </div>
+                <div class="multi-item main" id="multiItem2-0">
+                    <div class="multi-header"><span class="multi-badge main-badge">★</span><span class="multi-line-label">Основная</span></div>
+                    <div class="multi-bet" id="ml2-0">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot2-0"></span><span id="mc2-0">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar2-0" style="width:0%"></div></div>
+                </div>
+                <div class="multi-item" id="multiItem3-0">
+                    <div class="multi-header"><span class="multi-badge high">+2</span><span class="multi-line-label">Линия</span></div>
+                    <div class="multi-bet" id="ml3-0">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot3-0"></span><span id="mc3-0">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar3-0" style="width:0%"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="field"><div class="label">ФАКТИЧЕСКИЙ ИТОГ (после матча)</div><input class="inp match-input" data-match="0" data-field="actual" placeholder="введи после финала" inputmode="decimal"></div>
+        <button class="btn" id="saveBtn0" onclick="saveMatch(0)" disabled>Сохранить матч 1</button>
+    </div>
+
+    <!-- Матч 2 -->
+    <div class="match-container" data-match="1" style="display:none;">
+        <div class="card">
+            <div class="card-title">Команды и лига <span class="match-num">МАТЧ 2</span></div>
+            <div class="row2">
+                <div class="field"><div class="label">КОМАНДА А</div><input class="inp match-input" data-match="1" data-field="teamA" placeholder="Название"></div>
+                <div class="field"><div class="label">КОМАНДА Б</div><input class="inp match-input" data-match="1" data-field="teamB" placeholder="Название"></div>
+            </div>
+            <div class="field">
+                <div class="label">ЛИГА / ТУРНИР</div>
+                <select class="inp inp-select match-input" data-match="1" data-field="league" onchange="onLeagueChange(1)">
+                    <option value="NBA">🇺🇸 НБА</option>
+                    <option value="Euroleague">🇪🇺 Евролига</option>
+                    <option value="China">🇨🇳 Китай (CBA)</option>
+                    <option value="Spain">🇪🇸 Испания (ACB)</option>
+                    <option value="Turkey">🇹🇷 Турция (BSL)</option>
+                    <option value="Greece">🇬🇷 Греция (GBL)</option>
+                    <option value="Adriatic">🇧🇦 Адриатика (ABA)</option>
+                    <option value="France">🇫🇷 Франция (LNB)</option>
+                    <option value="Germany">🇩🇪 Германия (BBL)</option>
+                    <option value="Australia">🇦🇺 Австралия (NBL)</option>
+                    <option value="custom">✏️ Своя лига</option>
+                </select>
+            </div>
+            <div class="custom-league-fields" id="customLeague1">
+                <div class="row2">
+                    <div class="field"><div class="label">НАЗВАНИЕ ЛИГИ</div><input class="inp match-input" data-match="1" data-field="customLeagueName" placeholder="например: Венгрия"></div>
+                    <div class="field"><div class="label">СРЕДНИЙ ТОТАЛ (μ)</div><input class="inp match-input" data-match="1" data-field="customLeagueAvg" placeholder="например 90" inputmode="decimal"></div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">Счёт по четвертям <span class="match-num">1-я половина</span></div>
+            <div class="q-grid">
+                <div class="q-block">
+                    <div class="q-label">Q1</div>
+                    <div class="q-inputs">
+                        <input class="q-inp match-input" data-match="1" data-field="q1a" placeholder="А" inputmode="numeric" oninput="calcPreview(1)">
+                        <input class="q-inp match-input" data-match="1" data-field="q1b" placeholder="Б" inputmode="numeric" oninput="calcPreview(1)">
+                    </div>
+                </div>
+                <div class="q-block">
+                    <div class="q-label">Q2</div>
+                    <div class="q-inputs">
+                        <input class="q-inp match-input" data-match="1" data-field="q2a" placeholder="А" inputmode="numeric" oninput="calcPreview(1)">
+                        <input class="q-inp match-input" data-match="1" data-field="q2b" placeholder="Б" inputmode="numeric" oninput="calcPreview(1)">
+                    </div>
+                </div>
+            </div>
+            <div class="field"><div class="label">ЛИНИЯ ТОТАЛА</div><input class="inp match-input" data-match="1" data-field="line" placeholder="например 98.5" inputmode="decimal" oninput="calcPreview(1)"></div>
+        </div>
+        <div class="preview" id="preview1">
+            <div class="preview-label" id="previewLabel1">📊 ПРОГНОЗ ИМПУЛЬС</div>
+            <div class="preview-main">
+                <div>
+                    <div style="font-size:11px;color:var(--muted);margin-bottom:4px">ИТОГ МАТЧА</div>
+                    <div class="preview-total" id="p-total1">—</div>
+                    <div class="half2-row">
+                        <span class="half2-label">2-я пол.</span>
+                        <span class="half2-val" id="p-half2-1">—</span>
+                    </div>
+                </div>
+                <div class="preview-bet" id="p-bet1">—</div>
+            </div>
+            <div class="vars">
+                <div class="var-box"><div class="var-val" id="p-alpha1">—</div><div class="var-lbl">α ТЕМП</div></div>
+                <div class="var-box"><div class="var-val" id="p-delta1">—</div><div class="var-lbl">δ РАЗГОН</div></div>
+                <div class="var-box"><div class="var-val" id="p-press1">—</div><div class="var-lbl">P ДАВЛЕНИЕ</div></div>
+                <div class="var-box"><div class="var-val" id="p-formula1" style="font-size:11px;">—</div><div class="var-lbl">ФОРМУЛА</div></div>
+                <div class="var-box"><div class="var-val" id="p-extra1" style="font-size:12px;color:var(--muted2);">—</div><div class="var-lbl">ДОП. ПАРАМЕТР</div></div>
+            </div>
+            <div class="multi-line-grid" id="multiLineGrid1">
+                <div class="multi-item" id="multiItem1-1">
+                    <div class="multi-header"><span class="multi-badge low">−2</span><span class="multi-line-label">Линия</span></div>
+                    <div class="multi-bet" id="ml1-1">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot1-1"></span><span id="mc1-1">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar1-1" style="width:0%"></div></div>
+                </div>
+                <div class="multi-item main" id="multiItem2-1">
+                    <div class="multi-header"><span class="multi-badge main-badge">★</span><span class="multi-line-label">Основная</span></div>
+                    <div class="multi-bet" id="ml2-1">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot2-1"></span><span id="mc2-1">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar2-1" style="width:0%"></div></div>
+                </div>
+                <div class="multi-item" id="multiItem3-1">
+                    <div class="multi-header"><span class="multi-badge high">+2</span><span class="multi-line-label">Линия</span></div>
+                    <div class="multi-bet" id="ml3-1">—</div>
+                    <div class="multi-conf"><span class="conf-dot" id="confDot3-1"></span><span id="mc3-1">—</span></div>
+                    <div class="multi-bar-wrap"><div class="multi-bar" id="multiBar3-1" style="width:0%"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="field"><div class="label">ФАКТИЧЕСКИЙ ИТОГ (после матча)</div><input class="inp match-input" data-match="1" data-field="actual" placeholder="введи после финала" inputmode="decimal"></div>
+        <button class="btn" id="saveBtn1" onclick="saveMatch(1)" disabled>Сохранить матч 2</button>
+    </div>
+
+    <div class="learn-box" id="learnBox">
+        <div class="learn-title">🧠 ОБУЧЕНИЕ ФОРМУЛЫ</div>
+        <div class="learn-grid">
+            <div class="learn-item"><div class="learn-val" id="learnFactor">—</div><div class="learn-lbl">ГЛОБАЛЬНЫЙ КОЭФФ.</div></div>
+            <div class="learn-item"><div class="learn-val" id="learnShift">—</div><div class="learn-lbl">ГЛОБАЛЬНЫЙ СДВИГ</div></div>
+            <div class="learn-item"><div class="learn-val" id="learnTrust">—</div><div class="learn-lbl">ОБЩАЯ ТОЧНОСТЬ</div></div>
+            <div class="learn-item"><div class="learn-val" id="learnMatches">—</div><div class="learn-lbl">ВСЕГО МАТЧЕЙ</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- HISTORY -->
+<div class="page" id="page-history">
+    <input class="search-inp" id="searchInp" placeholder="🔍 Поиск по командам..." oninput="renderHistory()">
+    <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="s-total">0</div><div class="stat-lbl">ВСЕГО</div></div>
+        <div class="stat-box"><div class="stat-val" id="s-wins">0</div><div class="stat-lbl">ВЕРНО</div></div>
+        <div class="stat-box"><div class="stat-val" id="s-acc" style="color:var(--muted2)">—</div><div class="stat-lbl">ТОЧНОСТЬ</div></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn-export" style="flex:1;margin-bottom:0;" onclick="exportFullJSON()">💾 Скачать бэкап (.json)</button>
+        <button class="btn-export" style="flex:1;margin-bottom:0;" onclick="document.getElementById('importFile').click()">📂 Восстановить бэкап</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importFullJSON(event)">
+    </div>
+    <button class="btn-export" onclick="exportData()">📋 Экспорт текстом</button>
+    <div class="export-box" id="exportBox">
+        <div class="export-text" id="exportText"></div>
+        <button class="btn-copy" onclick="copyExport()">Скопировать текст</button>
+    </div>
+    <div id="matchList"></div>
+</div>
+
+<!-- STATS -->
+<div class="page" id="page-stats">
+    <div class="card">
+        <div class="card-title">Серия</div>
+        <div class="streak-box">
+            <div><div class="streak-label">Текущая серия</div><div class="streak-val" id="streakVal">—</div></div>
+            <div style="text-align:right"><div class="streak-label">Лучшая серия ✓</div><div class="streak-val" id="bestStreak" style="color:#4ade80">—</div></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🧪 СРАВНЕНИЕ ФОРМУЛ</div>
+        <div id="formulaComparison"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📊 Статистика по лигам</div>
+        <div class="league-stats-grid" id="leagueStatsGrid"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Точность по типу ставки</div>
+        <div id="typeAccuracy"></div>
+    </div>
+    <div class="card">
+        <div class="card-title">График точности (последние 20)</div>
+        <div class="chart-wrap" style="background:var(--bg);border:none;padding:0;">
+            <div class="chart-bars" id="chartBars"></div>
+            <div class="chart-labels" id="chartLabels"></div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">Распределение прогнозов</div>
+        <div id="distribution"></div>
+    </div>
+    <div class="card">
+        <div class="card-title">Средние показатели</div>
+        <div id="averages"></div>
+    </div>
+</div>
+
+<!-- FORMULA -->
+<div class="page" id="page-formula">
+    <div class="card">
+        <div class="card-title">📐 Выбор формулы</div>
+
+        <div class="preset-section">
+            <div class="preset-label">📊 КЛАССИЧЕСКИЕ</div>
+            <div class="preset-grid">
+                <button class="preset-btn active" onclick="loadPreset('default')"><span class="emoji">📊</span>Стандартная<span class="label">α×δ×P</span></button>
+                <button class="preset-btn" onclick="loadPreset('aggressive')"><span class="emoji">🔥</span>Агрессивная<span class="label">+15% +2</span></button>
+                <button class="preset-btn" onclick="loadPreset('conservative')"><span class="emoji">🧊</span>Консервативная<span class="label">-10% -1</span></button>
+                <button class="preset-btn" onclick="loadPreset('adaptive')"><span class="emoji">🧠</span>Адаптивная<span class="label">самообучение</span></button>
+            </div>
+        </div>
+
+        <div class="preset-section" style="margin-top:14px;border-top:2px solid var(--border);padding-top:14px;">
+            <div class="preset-label">🧪 НОВЫЕ ФОРМУЛЫ (экспериментальные)</div>
+            <div class="preset-grid">
+                <button class="preset-btn" onclick="loadPreset('wave')"><span class="emoji">🌊</span>Волновой резонанс<span class="label">волны + затухание</span></button>
+                <button class="preset-btn" onclick="loadPreset('collapse')"><span class="emoji">⚡</span>Импульсный коллапс<span class="label">усталость</span></button>
+                <button class="preset-btn" onclick="loadPreset('entropy')"><span class="emoji">🌀</span>Энтропия<span class="label">хаос</span></button>
+                <button class="preset-btn" onclick="loadPreset('focus')"><span class="emoji">🎯</span>Фокус-фактор<span class="label">психология</span></button>
+                <button class="preset-btn" onclick="loadPreset('turbulence')"><span class="emoji">🌪️</span>Турбулентность<span class="label">отыгрывание</span></button>
+            </div>
+        </div>
+
+        <div style="margin-top:12px;font-size:11px;color:var(--muted2);">
+            ⚡ Активная формула: <span id="activeFormulaName" style="color:var(--accent);font-weight:600;">Стандартная</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🔧 Ручная настройка</div>
+        <div class="formula-editor">
+            <div class="formula-row">
+                <label>α (темп)</label>
+                <select id="alphaMode" onchange="applyFormula()">
+                    <option value="auto">X₁ / μ</option>
+                    <option value="fixed">Фиксированный</option>
+                    <option value="log">Логарифмический</option>
+                </select>
+                <input type="number" id="alphaValue" value="1.0" step="0.01" onchange="applyFormula()">
+            </div>
+            <div class="formula-row">
+                <label>δ (разгон)</label>
+                <select id="deltaMode" onchange="applyFormula()">
+                    <option value="auto">(Q2-Q1)/Q1</option>
+                    <option value="fixed">Фиксированный</option>
+                    <option value="sqrt">Квадратный корень</option>
+                </select>
+                <input type="number" id="deltaValue" value="0" step="0.01" onchange="applyFormula()">
+            </div>
+            <div class="formula-row">
+                <label>P (давление)</label>
+                <select id="pressMode" onchange="applyFormula()">
+                    <option value="auto">max(0.5, 1-разрыв/50)</option>
+                    <option value="fixed">Фиксированный</option>
+                    <option value="sigmoid">Сигмоида</option>
+                </select>
+                <input type="number" id="pressValue" value="0.5" step="0.01" onchange="applyFormula()">
+            </div>
+            <div class="formula-row">
+                <label>β (множитель)</label>
+                <input type="number" id="betaFactor" value="1.0" step="0.01" onchange="applyFormula()">
+                <span class="hint">корректировка всего прогноза</span>
+            </div>
+            <div class="formula-row">
+                <label>γ (сдвиг)</label>
+                <input type="number" id="gammaShift" value="0" step="0.5" onchange="applyFormula()">
+                <span class="hint">постоянное смещение</span>
+            </div>
+        </div>
+        <button class="btn" onclick="applyFormula()" style="margin-top:12px;">✅ Применить формулу</button>
+    </div>
+
+    <div class="card" style="background:var(--bg);">
+        <div class="card-title">📝 Текущая формула</div>
+        <div class="formula-display" id="formulaDisplay">
+            X₂ = X₁ × (X₁/μ) × (1 + (Q2-Q1)/Q1) × max(0.5, 1-разрыв/50)
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">
+            Итог = X₁ + X₂ → ТМ/ТБ
+        </div>
+    </div>
+
+    <div class="footer-note">Изменения применяются к новым прогнозам</div>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="page-settings">
+    <div class="card">
+        <div class="card-title">Настройка средней лиги (μ)</div>
+        <div class="league-setting">
+            <label>μ_лиги =</label>
+            <input type="number" id="leagueAvg" value="95" step="0.5" min="70" max="120" onchange="updateLeagueAvg()">
+            <span class="hint">НБА: ~110 | Евролига: ~82</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Выбери тему</div>
+        <div class="theme-grid">
+            <div class="theme-btn t-dark" id="btn-dark" onclick="setTheme('dark')"><div class="theme-dot"></div>Тёмная</div>
+            <div class="theme-btn t-green" id="btn-green" onclick="setTheme('green')"><div class="theme-dot"></div>Зелёная</div>
+            <div class="theme-btn t-orange" id="btn-orange" onclick="setTheme('orange')"><div class="theme-dot"></div>Оранжевая</div>
+            <div class="theme-btn t-red" id="btn-red" onclick="setTheme('red')"><div class="theme-dot"></div>Красная</div>
+            <div class="theme-btn t-blue" id="btn-blue" onclick="setTheme('blue')"><div class="theme-dot"></div>Синяя</div>
+            <div class="theme-btn t-white" id="btn-white" onclick="setTheme('white')"><div class="theme-dot"></div>Светлая</div>
+        </div>
+        <div style="margin-top:10px;"><button class="btn-export" onclick="setAutoTheme()">🌓 Автотема (по системе)</button></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🔊 Звуковые уведомления</div>
+        <div class="sound-toggle">
+            <input type="checkbox" id="soundEnabled" checked onchange="toggleSound()">
+            <label for="soundEnabled">Включить звуки</label>
+            <span class="sound-badge" id="soundStatus">активны</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-export" style="flex:1;margin-bottom:0;padding:10px;" onclick="playSound('save')">💾 Сохранение</button>
+            <button class="btn-export" style="flex:1;margin-bottom:0;padding:10px;" onclick="playSound('win')">🏆 Победа</button>
+            <button class="btn-export" style="flex:1;margin-bottom:0;padding:10px;" onclick="playSound('loss')">💔 Поражение</button>
+            <button class="btn-export" style="flex:1;margin-bottom:0;padding:10px;" onclick="playSound('streak')">🔥 Серия</button>
+        </div>
+    </div>
+
+    <div class="card center" style="margin-top:20px;">
+        <div class="card-title">Сохранить этот файл</div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Скачай обновлённый HTML‑файл со всеми данными и обучением</p>
+        <a class="btn-download" id="downloadLink" download="impulse_basketball_learned.html">⬇ Скачать обновлённый файл</a>
+        <button class="btn" onclick="recalculateAllMatches()" style="margin-top:12px;">🔄 Пересчитать все матчи по текущей формуле</button>
+    </div>
+</div>
+
+<script>
+// ---- КОНФИГ ----
+let LEAGUE_AVG = parseFloat(localStorage.getItem('impulse_league_avg')) || 95;
+let currentMatch = 0;
+let soundEnabled = localStorage.getItem('impulse_sound') !== 'false';
+let previewData = {0: null, 1: null};
+let currentFormula = 'default';
+let editingMatchId = null;
+
+// ---- ПОЛУЧЕНИЕ ФОРМУЛЫ ----
+function getFormulaConfig() {
+    try {
+        const raw = localStorage.getItem('impulse_formula_config');
+        if (raw) {
+            const config = JSON.parse(raw);
+            return {
+                alphaMode: config.alphaMode || 'auto',
+                alphaValue: config.alphaValue || 1,
+                deltaMode: config.deltaMode || 'auto',
+                deltaValue: config.deltaValue || 0,
+                pressMode: config.pressMode || 'auto',
+                pressValue: config.pressValue || 0.5,
+                betaFactor: config.betaFactor || 1.0,
+                gammaShift: config.gammaShift || 0,
+                formula: config.formula || 'default'
+            };
+        }
+    } catch {}
+    return {alphaMode: 'auto', alphaValue: 1, deltaMode: 'auto', deltaValue: 0, pressMode: 'auto', pressValue: 0.5, betaFactor: 1.0, gammaShift: 0, formula: 'default'};
+}
+
+function saveFormulaConfig(config) {
+    localStorage.setItem('impulse_formula_config', JSON.stringify(config));
+}
+
+// ---- ФОРМУЛЫ С ОГРАНИЧЕНИЯМИ ----
+const FORMULAS = {
+    default: {
+        name: 'Стандартная',
+        emoji: '📊',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            // Ограничиваем темп, чтобы alpha не было > 1.2
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            let half2 = half1 * alpha * (1 + delta) * P;
+            // Вторая половина не может быть больше первой более чем на 30%
+            const maxHalf2 = half1 * 1.3;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: null, extraLabel: null};
+        }
+    },
+    aggressive: {
+        name: 'Агрессивная',
+        emoji: '🔥',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            let half2 = half1 * alpha * (1 + delta) * P * 1.15 + 2;
+            const maxHalf2 = half1 * 1.4;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'β=1.15 γ=+2', extraLabel: 'β×γ'};
+        }
+    },
+    conservative: {
+        name: 'Консервативная',
+        emoji: '🧊',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            let half2 = half1 * alpha * (1 + delta) * P * 0.9 - 1;
+            const maxHalf2 = half1 * 1.2;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'β=0.9 γ=-1', extraLabel: 'β×γ'};
+        }
+    },
+    adaptive: {
+        name: 'Адаптивная',
+        emoji: '🧠',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config, leagueName) {
+            const leagues = getLeaguesData();
+            const league = leagues[leagueName] || {factor: 1.0, shift: 0};
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            let half2 = half1 * alpha * (1 + delta) * P * league.factor + league.shift;
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'коэф=' + league.factor.toFixed(3) + ' сдвиг=' + league.shift.toFixed(1), extraLabel: 'обучение'};
+        }
+    },
+    wave: {
+        name: 'Волновой резонанс',
+        emoji: '🌊',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            const wave = Math.sin((Q1 - Q2) / 10) * 0.15 + 0.85;
+            let half2 = half1 * alpha * (1 + delta * wave) * P * (1 + 0.05 * Math.sign(delta || 0.001) * (1 - wave));
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'волна=' + wave.toFixed(3), extraLabel: 'резонанс'};
+        }
+    },
+    collapse: {
+        name: 'Импульсный коллапс',
+        emoji: '⚡',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            const collapse = Math.max(0.5, 1 - (half1 - 80) / 120);
+            let half2 = half1 * alpha * (1 + delta) * P * collapse * (1 + 0.02 * (half1 - 100));
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'коллапс=' + collapse.toFixed(3), extraLabel: 'усталость'};
+        }
+    },
+    entropy: {
+        name: 'Энтропия',
+        emoji: '🌀',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            const entropy = 1 + Math.abs(Q1 - Q2) / (Q1 + Q2 + 1);
+            let half2 = half1 * alpha * (1 + delta) * P * entropy * (1 + 0.03 * (entropy - 1));
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'энтропия=' + entropy.toFixed(3), extraLabel: 'хаос'};
+        }
+    },
+    focus: {
+        name: 'Фокус-фактор',
+        emoji: '🎯',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config, q1a, q2a, q1b, q2b) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            const focusA = (q1a + q2a) / 2;
+            const focusB = (q1b + q2b) / 2;
+            const focusRatio = focusA / (focusB + 0.1);
+            let half2 = half1 * alpha * (1 + delta) * P * (1 + 0.1 * (focusRatio - 1) * Math.sign(gap || 0.001));
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'фокус=' + focusRatio.toFixed(2), extraLabel: 'психология'};
+        }
+    },
+    turbulence: {
+        name: 'Турбулентность',
+        emoji: '🌪️',
+        calc: function(half1, Q1, Q2, gap, leagueAvg, config) {
+            const alpha = Math.min(1.2, half1 / leagueAvg);
+            const delta = Q1 > 0 ? (Q2 - Q1) / Q1 : 0;
+            const P = Math.max(0.5, Math.min(1, 1 - gap / 50));
+            const turb = 1 + Math.abs(gap) / 30;
+            let half2 = half1 * alpha * (1 + delta) * P * (1 + 0.02 * (turb - 1) * Math.sign(delta || 0.001));
+            const maxHalf2 = half1 * 1.35;
+            half2 = Math.min(maxHalf2, half2);
+            half2 = Math.max(10, half2);
+            return {half2, alpha, delta, P, extra: 'турбул=' + turb.toFixed(2), extraLabel: 'отыгрывание'};
+        }
+    }
+};
+
+function loadPreset(name) {
+    currentFormula = name;
+    const config = getFormulaConfig();
+    config.formula = name;
+    saveFormulaConfig(config);
+
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.preset-btn[onclick*="${name}"]`);
+    if (btn) btn.classList.add('active');
+
+    document.getElementById('activeFormulaName').textContent = FORMULAS[name]?.name || name;
+    updateFormulaDisplay(name);
+    calcPreview(0);
+    calcPreview(1);
+}
+
+function applyFormula() {
+    const config = {
+        alphaMode: document.getElementById('alphaMode').value,
+        alphaValue: parseFloat(document.getElementById('alphaValue').value) || 1,
+        deltaMode: document.getElementById('deltaMode').value,
+        deltaValue: parseFloat(document.getElementById('deltaValue').value) || 0,
+        pressMode: document.getElementById('pressMode').value,
+        pressValue: parseFloat(document.getElementById('pressValue').value) || 0.5,
+        betaFactor: parseFloat(document.getElementById('betaFactor').value) || 1,
+        gammaShift: parseFloat(document.getElementById('gammaShift').value) || 0,
+        formula: currentFormula
+    };
+    saveFormulaConfig(config);
+    updateFormulaDisplay(currentFormula);
+    calcPreview(0);
+    calcPreview(1);
+}
+
+function updateFormulaDisplay(name) {
+    const display = document.getElementById('formulaDisplay');
+    const formula = FORMULAS[name];
+    if (!formula) {
+        display.textContent = 'X₂ = X₁ × (X₁/μ) × (1 + (Q2-Q1)/Q1) × max(0.5, 1-разрыв/50)';
+        return;
+    }
+    let text = formula.emoji + ' ' + formula.name + ': X₂ = X₁ × ';
+    text += '(X₁/μ) × ';
+    text += '(1 + (Q2-Q1)/Q1) × ';
+    text += 'max(0.5, 1-разрыв/50)';
+    if (name === 'aggressive') text += ' × 1.15 + 2';
+    if (name === 'conservative') text += ' × 0.9 - 1';
+    if (name === 'adaptive') text += ' × коэф_лиги + сдвиг_лиги';
+    display.textContent = text;
+}
+
+function calculateFormula(name, half1, Q1, Q2, gap, leagueAvg, leagueName, q1a, q2a, q1b, q2b) {
+    const config = getFormulaConfig();
+    const formula = FORMULAS[name] || FORMULAS.default;
+
+    let result;
+    if (name === 'focus') {
+        result = formula.calc(half1, Q1, Q2, gap, leagueAvg, config, q1a, q2a, q1b, q2b);
+    } else if (name === 'adaptive') {
+        result = formula.calc(half1, Q1, Q2, gap, leagueAvg, config, leagueName);
+    } else {
+        result = formula.calc(half1, Q1, Q2, gap, leagueAvg, config);
+    }
+
+    let alpha = result.alpha;
+    let delta = result.delta;
+    let P = result.P;
+
+    if (config.alphaMode === 'fixed') alpha = config.alphaValue;
+    else if (config.alphaMode === 'log') alpha = Math.log10(half1 / leagueAvg + 1) + 0.5;
+    alpha = Math.max(0.3, Math.min(1.2, alpha));
+
+    if (config.deltaMode === 'fixed') delta = config.deltaValue;
+    else if (config.deltaMode === 'sqrt') delta = Math.sign(result.delta || 0.001) * Math.sqrt(Math.abs(result.delta || 0.001));
+    delta = Math.max(-0.8, Math.min(1.5, delta));
+
+    if (config.pressMode === 'fixed') P = config.pressValue;
+    else if (config.pressMode === 'sigmoid') P = 1 / (1 + Math.exp(-gap / 20 + 1));
+    P = Math.max(0.3, Math.min(1.2, P));
+
+    let half2 = half1 * alpha * (1 + delta) * P;
+    half2 = half2 * config.betaFactor + config.gammaShift;
+    const maxHalf2 = half1 * 1.35;
+    half2 = Math.min(maxHalf2, half2);
+    half2 = Math.max(10, half2);
+
+    return {half2, alpha, delta, P};
+}
+
+// ---- SOUND SYSTEM ----
+let audioCtx = null;
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function playSound(type) {
+    if (!soundEnabled) return;
+    try {
+        const ctx = initAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        let freq = 440, duration = 0.15, vol = 0.15;
+        switch(type) {
+            case 'save': freq = 523; duration = 0.12; vol = 0.12; break;
+            case 'win': freq = 659; duration = 0.2; vol = 0.2; setTimeout(() => { playSound('save'); }, 150); break;
+            case 'loss': freq = 300; duration = 0.3; vol = 0.15; break;
+            case 'streak': freq = 880; duration = 0.08; vol = 0.2; setTimeout(() => { playSound('save'); }, 100); setTimeout(() => { playSound('save'); }, 200); break;
+            default: freq = 440;
+        }
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+
+document.addEventListener('click', function() {
+    if (soundEnabled) initAudio();
+}, {once: false});
+
+function toggleSound() {
+    soundEnabled = document.getElementById('soundEnabled').checked;
+    localStorage.setItem('impulse_sound', soundEnabled);
+    document.getElementById('soundStatus').textContent = soundEnabled ? 'активны' : 'отключены';
+    if (soundEnabled) initAudio();
+}
+
+// ---- THEME ----
+function setTheme(name){
+    document.body.className='theme-'+name;
+    localStorage.setItem('impulse_theme',name);
+    document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+    const btn = document.getElementById('btn-'+name);
+    if(btn) btn.classList.add('active');
+}
+
+function setAutoTheme() {
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(dark ? 'dark' : 'white');
+}
+
+const savedTheme=localStorage.getItem('impulse_theme');
+if(savedTheme) setTheme(savedTheme);
+else setAutoTheme();
+
+// ---- LEAGUE AVG ----
+function updateLeagueAvg() {
+    const val = parseFloat(document.getElementById('leagueAvg').value);
+    if (!isNaN(val) && val > 0) {
+        LEAGUE_AVG = val;
+        localStorage.setItem('impulse_league_avg', val);
+        calcPreview(0);
+        calcPreview(1);
+    }
+}
+
+// ---- TABS ----
+function switchTab(name){
+    const names=['input','history','stats','formula','settings'];
+    document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+name).classList.add('active');
+    if(name==='history') renderHistory();
+    if(name==='stats') renderStats();
+    if(name==='settings') {
+        document.getElementById('leagueAvg').value = LEAGUE_AVG;
+        document.getElementById('soundEnabled').checked = soundEnabled;
+        document.getElementById('soundStatus').textContent = soundEnabled ? 'активны' : 'отключены';
+    }
+    if(name==='formula') {
+        const config = getFormulaConfig();
+        document.getElementById('alphaMode').value = config.alphaMode || 'auto';
+        document.getElementById('alphaValue').value = config.alphaValue || 1;
+        document.getElementById('deltaMode').value = config.deltaMode || 'auto';
+        document.getElementById('deltaValue').value = config.deltaValue || 0;
+        document.getElementById('pressMode').value = config.pressMode || 'auto';
+        document.getElementById('pressValue').value = config.pressValue || 0.5;
+        document.getElementById('betaFactor').value = config.betaFactor || 1;
+        document.getElementById('gammaShift').value = config.gammaShift || 0;
+        document.getElementById('activeFormulaName').textContent = FORMULAS[config.formula]?.name || 'Стандартная';
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`.preset-btn[onclick*="${config.formula || 'default'}"]`);
+        if (btn) btn.classList.add('active');
+        updateFormulaDisplay(config.formula || 'default');
+    }
+}
+
+// ---- SWITCH MATCH ----
+function switchMatch(idx) {
+    currentMatch = idx;
+    document.querySelectorAll('.match-tab').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.match-container').forEach((el, i) => {
+        el.style.display = i === idx ? 'block' : 'none';
+    });
+    calcPreview(idx);
+}
+
+// ---- ON LEAGUE CHANGE ----
+function onLeagueChange(matchIdx) {
+    const select = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="league"]`);
+    const customDiv = document.getElementById('customLeague' + matchIdx);
+    if (select) {
+        customDiv.style.display = select.value === 'custom' ? 'block' : 'none';
+        saveInputData();
+        calcPreview(matchIdx);
+    }
+}
+
+// ---- HELPERS ----
+function getMatchVal(matchIdx, fieldId) {
+    const el = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="${fieldId}"]`);
+    if (!el) return NaN;
+    return parseFloat(el.value);
+}
+
+function getMatchStr(matchIdx, fieldId) {
+    const el = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="${fieldId}"]`);
+    if (!el) return '';
+    return el.value;
+}
+
+function getLeagueName(matchIdx) {
+    const el = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="league"]`);
+    if (!el) return 'NBA';
+    return el.value;
+}
+
+function getCustomLeagueAvg(matchIdx) {
+    const el = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="customLeagueAvg"]`);
+    if (!el) return '';
+    return el.value;
+}
+
+function getCustomLeagueName(matchIdx) {
+    const el = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="customLeagueName"]`);
+    if (!el) return '';
+    return el.value;
+}
+
+// ---- SAVE/RESTORE INPUT DATA ----
+function saveInputData() {
+    const data = {};
+    document.querySelectorAll('.match-input').forEach(el => {
+        const match = el.dataset.match;
+        const field = el.dataset.field;
+        if (!data[match]) data[match] = {};
+        data[match][field] = el.value;
+    });
+    localStorage.setItem('impulse_input_data', JSON.stringify(data));
+}
+
+function restoreInputData() {
+    try {
+        const raw = localStorage.getItem('impulse_input_data');
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        document.querySelectorAll('.match-input').forEach(el => {
+            const match = el.dataset.match;
+            const field = el.dataset.field;
+            if (data[match] && data[match][field] !== undefined) {
+                el.value = data[match][field];
+            }
+        });
+        onLeagueChange(0);
+        onLeagueChange(1);
+        calcPreview(0);
+        calcPreview(1);
+    } catch(e) {}
+}
+
+document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('match-input')) {
+        saveInputData();
+    }
+});
+
+// ---- БАЗА ДАННЫХ ЛИГ ----
+function getDefaultLeagues() {
+    return {
+        'NBA': { avgTotal: 110, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Euroleague': { avgTotal: 82, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'China': { avgTotal: 98, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Spain': { avgTotal: 87, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Turkey': { avgTotal: 87, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Greece': { avgTotal: 82, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Adriatic': { avgTotal: 82, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'France': { avgTotal: 82, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Germany': { avgTotal: 87, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+        'Australia': { avgTotal: 87, factor: 1.0, shift: 0, matches: 0, accuracy: null },
+    };
+}
+
+function getLeaguesData() {
+    try {
+        const saved = localStorage.getItem('impulse_leagues');
+        if (saved) {
+            const data = JSON.parse(saved);
+            const defaults = getDefaultLeagues();
+            for (const key in defaults) {
+                if (!data[key]) data[key] = { ...defaults[key] };
+            }
+            return data;
+        }
+    } catch(e) {}
+    return getDefaultLeagues();
+}
+
+function saveLeaguesData(data) {
+    localStorage.setItem('impulse_leagues', JSON.stringify(data));
+}
+
+function getLeagueAvg(leagueName, customAvg) {
+    if (leagueName === 'custom') {
+        return parseFloat(customAvg) || 95;
+    }
+    const leagues = getLeaguesData();
+    return leagues[leagueName]?.avgTotal || 95;
+}
+
+function retrainLeague(leagueName) {
+    if (leagueName === 'custom') return;
+
+    const allMatches = getMatches();
+    const leagueMatches = allMatches.filter(m => m.league === leagueName);
+    const rated = leagueMatches.filter(m => m.correct !== null);
+
+    if (rated.length < 3) return;
+
+    const wins = rated.filter(m => m.correct).length;
+    const accuracy = Math.round(wins / rated.length * 100);
+
+    const withActual = rated.filter(m => m.actual !== null && m.total > 0);
+    let factor = 1.0;
+    let shift = 0;
+
+    if (withActual.length >= 3) {
+        let sumRatio = 0;
+        withActual.forEach(m => {
+            sumRatio += m.actual / m.total;
+        });
+        const avgRatio = sumRatio / withActual.length;
+        factor = Math.max(0.6, Math.min(1.6, 1 + (1 - avgRatio) * 0.15));
+
+        const avgMiss = withActual.reduce((s, m) => s + (m.actual - m.total), 0) / withActual.length;
+        shift = Math.max(-15, Math.min(15, avgMiss * 0.03));
+    }
+
+    const leagues = getLeaguesData();
+    if (leagues[leagueName]) {
+        leagues[leagueName].factor = factor;
+        leagues[leagueName].shift = shift;
+        leagues[leagueName].matches = rated.length;
+        leagues[leagueName].accuracy = accuracy;
+        saveLeaguesData(leagues);
+    }
+}
+
+function getLearningState() {
+    try {
+        return JSON.parse(localStorage.getItem('impulse_learning') || '{"factor":1.0,"shift":0,"matches":0,"accuracy":null}');
+    } catch { return {factor:1.0, shift:0, matches:0, accuracy:null}; }
+}
+function saveLearningState(state) {
+    localStorage.setItem('impulse_learning', JSON.stringify(state));
+}
+
+function updateLearningBlock() {
+    const state = getLearningState();
+    const rated = getMatches().filter(m => m.correct !== null);
+    const wins = rated.filter(m => m.correct).length;
+    const acc = rated.length ? Math.round(wins / rated.length * 100) : null;
+    state.matches = rated.length;
+    state.accuracy = acc;
+    saveLearningState(state);
+
+    document.getElementById('learnFactor').textContent = state.factor.toFixed(3);
+    document.getElementById('learnShift').textContent = state.shift > 0 ? '+' + state.shift.toFixed(1) : state.shift.toFixed(1);
+    document.getElementById('learnTrust').textContent = acc !== null ? acc + '%' : '—';
+    document.getElementById('learnMatches').textContent = state.matches;
+
+    const box = document.getElementById('learnBox');
+    if (rated.length >= 2) box.classList.add('show');
+    else box.classList.remove('show');
+}
+
+// ---- CALC PREVIEW (ОСНОВНАЯ ФУНКЦИЯ С ОГРАНИЧЕНИЯМИ) ----
+function calcPreview(matchIdx) {
+    const q1a = getMatchVal(matchIdx, 'q1a');
+    const q2a = getMatchVal(matchIdx, 'q2a');
+    const q1b = getMatchVal(matchIdx, 'q1b');
+    const q2b = getMatchVal(matchIdx, 'q2b');
+    const line = getMatchVal(matchIdx, 'line');
+    const league = getLeagueName(matchIdx);
+    const customAvg = getCustomLeagueAvg(matchIdx);
+
+    const previewEl = document.getElementById('preview' + matchIdx);
+    const multiGrid = document.getElementById('multiLineGrid' + matchIdx);
+
+    if ([q1a, q2a, q1b, q2b, line].some(isNaN)) {
+        previewEl.classList.remove('show');
+        multiGrid.style.display = 'none';
+        document.getElementById('saveBtn' + matchIdx).disabled = true;
+        previewData[matchIdx] = null;
+        return;
+    }
+
+    const Q1 = q1a + q1b;
+    const Q2 = q2a + q2b;
+    const half1 = Q1 + Q2;
+    const gap = Math.abs((q1a + q2a) - (q1b + q2b));
+    const leagueAvg = getLeagueAvg(league, customAvg);
+
+    const config = getFormulaConfig();
+    const formulaName = config.formula || 'default';
+    const formula = FORMULAS[formulaName] || FORMULAS.default;
+
+    const result = calculateFormula(formulaName, half1, Q1, Q2, gap, leagueAvg, league, q1a, q2a, q1b, q2b);
+    const half2 = result.half2;
+    const total = half1 + half2;
+    const bet = total < line ? 'ТМ' : 'ТБ';
+
+    const leagueDisplay = league === 'custom' ? (getCustomLeagueName(matchIdx) || 'Своя') : league;
+
+    document.getElementById('p-total' + matchIdx).textContent = Math.round(total * 10) / 10;
+    document.getElementById('p-half2-' + matchIdx).textContent = '≈ ' + Math.round(half2 * 10) / 10;
+    const betEl = document.getElementById('p-bet' + matchIdx);
+    betEl.textContent = bet + ' ' + line;
+    betEl.className = 'preview-bet ' + (bet === 'ТМ' ? 'bet-tm' : 'bet-tb');
+    document.getElementById('p-alpha' + matchIdx).textContent = 'α ' + (Math.round(result.alpha * 100) / 100);
+    document.getElementById('p-delta' + matchIdx).textContent = 'δ ' + (result.delta > 0 ? '+' : '') + (Math.round(result.delta * 1000) / 1000);
+    document.getElementById('p-press' + matchIdx).textContent = 'P ' + (Math.round(result.P * 100) / 100);
+    document.getElementById('p-formula' + matchIdx).textContent = formula.emoji + ' ' + formula.name;
+    document.getElementById('p-extra' + matchIdx).textContent = formulaName === 'default' ? '—' : (FORMULAS[formulaName]?.extra || '—');
+
+    const label = document.getElementById('previewLabel' + matchIdx);
+    if (label) {
+        label.textContent = formula.emoji + ' ' + formula.name + ' — ПРОГНОЗ';
+    }
+
+    previewEl.classList.add('show');
+    multiGrid.style.display = 'grid';
+    document.getElementById('saveBtn' + matchIdx).disabled = false;
+
+    previewData[matchIdx] = {
+        half1,
+        half2: Math.round(half2 * 10) / 10,
+        total: Math.round(total * 10) / 10,
+        alpha: Math.round(result.alpha * 100) / 100,
+        delta: Math.round(result.delta * 1000) / 1000,
+        P: Math.round(result.P * 100) / 100,
+        bet,
+        line,
+        gap,
+        league,
+        leagueDisplay,
+        leagueAvg,
+        formula: formulaName,
+        formulaName: formula.name,
+        formulaEmoji: formula.emoji,
+        q1a, q1b, q2a, q2b
+    };
+
+    updateMultiLine(matchIdx, total, line);
+    updateLearningBlock();
+}
+
+function updateMultiLine(matchIdx, total, line) {
+    const lines = [line - 2, line, line + 2];
+    const mlIds = ['ml1-' + matchIdx, 'ml2-' + matchIdx, 'ml3-' + matchIdx];
+    const mcIds = ['mc1-' + matchIdx, 'mc2-' + matchIdx, 'mc3-' + matchIdx];
+    const confDotIds = ['confDot1-' + matchIdx, 'confDot2-' + matchIdx, 'confDot3-' + matchIdx];
+    const barIds = ['multiBar1-' + matchIdx, 'multiBar2-' + matchIdx, 'multiBar3-' + matchIdx];
+    const itemIds = ['multiItem1-' + matchIdx, 'multiItem2-' + matchIdx, 'multiItem3-' + matchIdx];
+
+    lines.forEach((l, i) => {
+        const bet = total < l ? 'ТМ' : 'ТБ';
+        const diff = Math.abs(total - l);
+        const conf = Math.max(50, Math.min(95, Math.round(95 - diff * 0.6)));
+
+        const betEl = document.getElementById(mlIds[i]);
+        betEl.textContent = bet + ' ' + l;
+        betEl.className = 'multi-bet ' + (bet === 'ТМ' ? 'tm' : 'tb');
+
+        document.getElementById(mcIds[i]).textContent = conf + '% уверенности';
+
+        const dot = document.getElementById(confDotIds[i]);
+        dot.className = 'conf-dot ' + (conf >= 80 ? 'high' : conf >= 65 ? 'medium' : 'low');
+
+        const bar = document.getElementById(barIds[i]);
+        bar.style.width = conf + '%';
+        bar.className = 'multi-bar ' + (conf >= 80 ? 'high' : conf >= 65 ? 'medium' : 'low');
+
+        if (i !== 1) {
+            const item = document.getElementById(itemIds[i]);
+            const borderColor = conf >= 80 ? '#4ade8044' : conf >= 65 ? '#facc1544' : '#f8717144';
+            item.style.borderColor = borderColor;
+        }
+    });
+}
+
+// ---- SAVE MATCH ----
+function saveMatch(matchIdx) {
+    const data = previewData[matchIdx];
+    if (!data) return;
+
+    const actualEl = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="actual"]`);
+    const actualRaw = actualEl ? actualEl.value : '';
+    const actual = actualRaw !== '' && !isNaN(+actualRaw) ? +actualRaw : null;
+    const correct = actual !== null ? (data.bet === 'ТМ' ? actual < data.line : actual > data.line) : null;
+    const miss = actual !== null ? Math.round((actual - data.total) * 10) / 10 : null;
+
+    const teamAEl = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="teamA"]`);
+    const teamBEl = document.querySelector(`.match-input[data-match="${matchIdx}"][data-field="teamB"]`);
+    const teamA = teamAEl ? teamAEl.value || 'Команда А' : 'Команда А';
+    const teamB = teamBEl ? teamBEl.value || 'Команда Б' : 'Команда Б';
+
+    const match = {
+        id: Date.now() + matchIdx,
+        date: new Date().toLocaleDateString('ru'),
+        teamA: teamA,
+        teamB: teamB,
+        league: data.league,
+        leagueDisplay: data.leagueDisplay,
+        leagueAvg: data.leagueAvg,
+        half1: data.half1,
+        half2: data.half2,
+        total: data.total,
+        line: data.line,
+        bet: data.bet,
+        alpha: data.alpha,
+        delta: data.delta,
+        P: data.P,
+        gap: data.gap,
+        actual: actual,
+        correct: correct,
+        miss: miss,
+        formula: data.formula,
+        formulaName: data.formulaName,
+        formulaEmoji: data.formulaEmoji,
+        q1a: data.q1a,
+        q1b: data.q1b,
+        q2a: data.q2a,
+        q2b: data.q2b
+    };
+
+    const matches = getMatches();
+    matches.unshift(match);
+    localStorage.setItem('impulse_matches', JSON.stringify(matches));
+
+    if (data.league !== 'custom') {
+        retrainLeague(data.league);
+    }
+
+    if (actual !== null) {
+        playSound(correct ? 'win' : 'loss');
+    } else {
+        playSound('save');
+    }
+
+    document.querySelectorAll(`.match-input[data-match="${matchIdx}"]`).forEach(el => {
+        el.value = '';
+    });
+
+    document.getElementById('preview' + matchIdx).classList.remove('show');
+    document.getElementById('multiLineGrid' + matchIdx).style.display = 'none';
+    document.getElementById('saveBtn' + matchIdx).disabled = true;
+    previewData[matchIdx] = null;
+
+    saveInputData();
+    updateAccuracy();
+    updateLearningBlock();
+    checkStreakAlert();
+    alert('✓ Матч ' + (matchIdx + 1) + ' сохранён!');
+}
+
+function checkStreakAlert() {
+    const rated = getMatches().filter(m => m.correct !== null);
+    if (rated.length < 2) return;
+    let streak = 1;
+    for (let i = 1; i < rated.length; i++) {
+        if (rated[i].correct === rated[i-1].correct) streak++;
+        else break;
+    }
+    if (streak >= 3 && rated[0].correct) {
+        setTimeout(() => playSound('streak'), 300);
+    }
+}
+
+// ---- DATA ----
+function getMatches(){try{return JSON.parse(localStorage.getItem('impulse_matches')||'[]');}catch{return[];}}
+
+function deleteMatch(id){
+    if(!confirm('Удалить этот матч?'))return;
+    const matches=getMatches().filter(m=>m.id!==id);
+    localStorage.setItem('impulse_matches',JSON.stringify(matches));
+    updateAccuracy();renderHistory();updateLearningBlock();
+}
+
+function updateActual(id,val){
+    const matches=getMatches();
+    const m=matches.find(x=>x.id===id);
+    if(!m)return;
+    const oldCorrect = m.correct;
+    m.actual=val!==''&&!isNaN(+val)?+val:null;
+    m.correct=m.actual!==null?(m.bet==='ТМ'?m.actual<m.line:m.actual>m.line):null;
+    m.miss=m.actual!==null?Math.round((m.actual-m.total)*10)/10:null;
+    localStorage.setItem('impulse_matches',JSON.stringify(matches));
+    if (m.league && m.league !== 'custom') retrainLeague(m.league);
+    if (m.correct !== oldCorrect && m.correct !== null) {
+        playSound(m.correct ? 'win' : 'loss');
+    }
+    updateAccuracy();renderHistory();updateLearningBlock();
+}
+
+// ---- RECALCULATE ALL MATCHES ----
+function recalculateAllMatches() {
+    if (!confirm('Пересчитать все матчи по текущей формуле? Это обновит прогнозы.')) return;
+
+    const matches = getMatches();
+    const config = getFormulaConfig();
+    const formulaName = config.formula || 'default';
+    const formula = FORMULAS[formulaName];
+    if (!formula) {
+        alert('Формула не найдена');
+        return;
+    }
+
+    let updated = 0;
+    matches.forEach(m => {
+        if (m.q1a !== undefined && m.q1b !== undefined && m.q2a !== undefined && m.q2b !== undefined && m.line) {
+            const Q1 = m.q1a + m.q1b;
+            const Q2 = m.q2a + m.q2b;
+            const half1 = Q1 + Q2;
+            const gap = Math.abs((m.q1a + m.q2a) - (m.q1b + m.q2b));
+            const leagueAvg = m.leagueAvg || getLeagueAvg(m.league, '');
+
+            const result = calculateFormula(
+                formulaName, half1, Q1, Q2, gap, leagueAvg,
+                m.league, m.q1a, m.q2a, m.q1b, m.q2b
+            );
+            const half2 = result.half2;
+            const total = half1 + half2;
+            const bet = total < m.line ? 'ТМ' : 'ТБ';
+
+            m.half2 = Math.round(half2 * 10) / 10;
+            m.total = Math.round(total * 10) / 10;
+            m.bet = bet;
+            m.alpha = Math.round(result.alpha * 100) / 100;
+            m.delta = Math.round(result.delta * 1000) / 1000;
+            m.P = Math.round(result.P * 100) / 100;
+            m.formula = formulaName;
+            m.formulaName = formula.name;
+            m.formulaEmoji = formula.emoji;
+
+            if (m.actual !== null) {
+                m.correct = m.bet === 'ТМ' ? m.actual < m.line : m.actual > m.line;
+                m.miss = Math.round((m.actual - m.total) * 10) / 10;
+            }
+            updated++;
+        }
+    });
+
+    localStorage.setItem('impulse_matches', JSON.stringify(matches));
+    updateAccuracy();
+    renderHistory();
+    updateLearningBlock();
+    alert('✅ Пересчитано ' + updated + ' матчей по формуле «' + formula.name + '»');
+}
+
+// ---- EDIT MATCH ----
+function editMatch(id) {
+    const matches = getMatches();
+    const m = matches.find(x => x.id === id);
+    if (!m) return;
+
+    editingMatchId = id;
+
+    const card = document.querySelector(`.match-card[data-id="${id}"]`) ||
+                document.querySelectorAll('.match-card').find(el => el.querySelector(`[onclick*="editMatch(${id})"]`));
+    if (!card) {
+        renderHistory();
+        setTimeout(() => editMatch(id), 100);
+        return;
+    }
+
+    const existingEditor = card.querySelector('.edit-overlay');
+    if (existingEditor) {
+        existingEditor.remove();
+        return;
+    }
+
+    const actions = card.querySelector('.match-actions');
+    if (actions) actions.style.display = 'none';
+
+    const editor = document.createElement('div');
+    editor.className = 'edit-overlay';
+    editor.innerHTML = `
+        <div style="font-size:11px;color:var(--accent);letter-spacing:2px;margin-bottom:10px;">✏️ РЕДАКТИРОВАНИЕ МАТЧА</div>
+        <div class="row2">
+            <div class="field"><div class="label">КОМАНДА А</div><input class="inp edit-inp" id="editTeamA" value="${m.teamA || ''}" placeholder="Название"></div>
+            <div class="field"><div class="label">КОМАНДА Б</div><input class="inp edit-inp" id="editTeamB" value="${m.teamB || ''}" placeholder="Название"></div>
+        </div>
+        <div class="field">
+            <div class="label">ЛИГА / СТРАНА</div>
+            <select class="inp inp-select edit-inp" id="editLeague">
+                <option value="NBA" ${m.league === 'NBA' ? 'selected' : ''}>🇺🇸 НБА</option>
+                <option value="Euroleague" ${m.league === 'Euroleague' ? 'selected' : ''}>🇪🇺 Евролига</option>
+                <option value="China" ${m.league === 'China' ? 'selected' : ''}>🇨🇳 Китай (CBA)</option>
+                <option value="Spain" ${m.league === 'Spain' ? 'selected' : ''}>🇪🇸 Испания (ACB)</option>
+                <option value="Turkey" ${m.league === 'Turkey' ? 'selected' : ''}>🇹🇷 Турция (BSL)</option>
+                <option value="Greece" ${m.league === 'Greece' ? 'selected' : ''}>🇬🇷 Греция (GBL)</option>
+                <option value="Adriatic" ${m.league === 'Adriatic' ? 'selected' : ''}>🇧🇦 Адриатика (ABA)</option>
+                <option value="France" ${m.league === 'France' ? 'selected' : ''}>🇫🇷 Франция (LNB)</option>
+                <option value="Germany" ${m.league === 'Germany' ? 'selected' : ''}>🇩🇪 Германия (BBL)</option>
+                <option value="Australia" ${m.league === 'Australia' ? 'selected' : ''}>🇦🇺 Австралия (NBL)</option>
+                <option value="custom" ${m.league === 'custom' ? 'selected' : ''}>✏️ Своя лига</option>
+            </select>
+        </div>
+        <div class="field" id="editCustomLeagueWrap" style="${m.league === 'custom' ? 'display:block' : 'display:none'}">
+            <div class="label">НАЗВАНИЕ СВОЕЙ ЛИГИ</div>
+            <input class="inp edit-inp" id="editCustomLeagueName" value="${m.leagueDisplay || ''}" placeholder="например: Венгрия">
+        </div>
+        <div class="row2">
+            <div class="field"><div class="label">Q1 А</div><input class="inp edit-inp" id="editQ1a" value="${m.q1a || ''}" inputmode="numeric"></div>
+            <div class="field"><div class="label">Q1 Б</div><input class="inp edit-inp" id="editQ1b" value="${m.q1b || ''}" inputmode="numeric"></div>
+        </div>
+        <div class="row2">
+            <div class="field"><div class="label">Q2 А</div><input class="inp edit-inp" id="editQ2a" value="${m.q2a || ''}" inputmode="numeric"></div>
+            <div class="field"><div class="label">Q2 Б</div><input class="inp edit-inp" id="editQ2b" value="${m.q2b || ''}" inputmode="numeric"></div>
+        </div>
+        <div class="field"><div class="label">ЛИНИЯ ТОТАЛА</div><input class="inp edit-inp" id="editLine" value="${m.line || ''}" inputmode="decimal"></div>
+        <div class="field"><div class="label">ФАКТИЧЕСКИЙ ИТОГ</div><input class="inp edit-inp" id="editActual" value="${m.actual !== null ? m.actual : ''}" inputmode="decimal"></div>
+        <div class="edit-actions">
+            <button class="btn btn-success btn-sm" onclick="saveEdit(${id})">💾 Сохранить</button>
+            <button class="btn btn-sm" onclick="cancelEdit(${id})">✕ Отмена</button>
+        </div>
+    `;
+
+    card.insertBefore(editor, card.querySelector('.match-actions') || card.lastElementChild);
+
+    const leagueSelect = editor.querySelector('#editLeague');
+    const customWrap = editor.querySelector('#editCustomLeagueWrap');
+    leagueSelect.addEventListener('change', function() {
+        customWrap.style.display = this.value === 'custom' ? 'block' : 'none';
+    });
+
+    card.classList.add('edit-mode');
+}
+
+function cancelEdit(id) {
+    const card = document.querySelector(`.match-card[data-id="${id}"]`) ||
+                document.querySelectorAll('.match-card').find(el => el.querySelector(`[onclick*="editMatch(${id})"]`));
+    if (card) {
+        const editor = card.querySelector('.edit-overlay');
+        if (editor) editor.remove();
+        card.classList.remove('edit-mode');
+        const actions = card.querySelector('.match-actions');
+        if (actions) actions.style.display = 'flex';
+    }
+    editingMatchId = null;
+}
+
+function saveEdit(id) {
+    const card = document.querySelector(`.match-card[data-id="${id}"]`) ||
+                document.querySelectorAll('.match-card').find(el => el.querySelector(`[onclick*="editMatch(${id})"]`));
+    if (!card) return;
+
+    const get = (id) => card.querySelector(`#${id}`)?.value || '';
+    const getNum = (id) => { const v = parseFloat(card.querySelector(`#${id}`)?.value); return isNaN(v) ? 0 : v; };
+
+    const teamA = get('editTeamA') || 'Команда А';
+    const teamB = get('editTeamB') || 'Команда Б';
+    const league = get('editLeague') || 'NBA';
+    const customLeagueName = get('editCustomLeagueName') || '';
+    const q1a = getNum('editQ1a');
+    const q1b = getNum('editQ1b');
+    const q2a = getNum('editQ2a');
+    const q2b = getNum('editQ2b');
+    const line = getNum('editLine');
+    const actualRaw = get('editActual');
+    const actual = actualRaw !== '' && !isNaN(+actualRaw) ? +actualRaw : null;
+
+    if (!q1a && !q1b && !q2a && !q2b) {
+        alert('⚠️ Введите данные по четвертям');
+        return;
+    }
+    if (!line || line <= 0) {
+        alert('⚠️ Введите корректную линию тотала');
+        return;
+    }
+
+    const Q1 = q1a + q1b;
+    const Q2 = q2a + q2b;
+    const half1 = Q1 + Q2;
+    const gap = Math.abs((q1a + q2a) - (q1b + q2b));
+    const leagueAvg = getLeagueAvg(league, '');
+
+    const config = getFormulaConfig();
+    const formulaName = config.formula || 'default';
+    const formula = FORMULAS[formulaName] || FORMULAS.default;
+
+    const result = calculateFormula(formulaName, half1, Q1, Q2, gap, leagueAvg, league, q1a, q2a, q1b, q2b);
+    const half2 = result.half2;
+    const total = half1 + half2;
+    const bet = total < line ? 'ТМ' : 'ТБ';
+    const correct = actual !== null ? (bet === 'ТМ' ? actual < line : actual > line) : null;
+    const miss = actual !== null ? Math.round((actual - total) * 10) / 10 : null;
+
+    const leagueDisplay = league === 'custom' ? (customLeagueName || 'Своя лига') : league;
+
+    const matches = getMatches();
+    const idx = matches.findIndex(m => m.id === id);
+    if (idx === -1) return;
+
+    matches[idx] = {
+        ...matches[idx],
+        teamA, teamB,
+        league,
+        leagueDisplay,
+        leagueAvg,
+        q1a, q1b, q2a, q2b,
+        half1,
+        half2: Math.round(half2 * 10) / 10,
+        total: Math.round(total * 10) / 10,
+        line,
+        bet,
+        alpha: Math.round(result.alpha * 100) / 100,
+        delta: Math.round(result.delta * 1000) / 1000,
+        P: Math.round(result.P * 100) / 100,
+        gap,
+        actual,
+        correct,
+        miss,
+        formula: formulaName,
+        formulaName: formula.name,
+        formulaEmoji: formula.emoji
+    };
+
+    localStorage.setItem('impulse_matches', JSON.stringify(matches));
+
+    if (league !== 'custom') retrainLeague(league);
+
+    const editor = card.querySelector('.edit-overlay');
+    if (editor) editor.remove();
+    card.classList.remove('edit-mode');
+    const actions = card.querySelector('.match-actions');
+    if (actions) actions.style.display = 'flex';
+
+    playSound('save');
+    updateAccuracy();
+    renderHistory();
+    updateLearningBlock();
+    editingMatchId = null;
+    alert('✅ Матч обновлён!');
+}
+
+// ---- RENDER HISTORY ----
+function renderHistory(){
+    const search=(document.getElementById('searchInp')||{value:''}).value.toLowerCase();
+    let matches=getMatches();
+    if(search)matches=matches.filter(m=>(m.teamA+m.teamB).toLowerCase().includes(search));
+    const rated=matches.filter(m=>m.correct!==null);
+    const wins=rated.filter(m=>m.correct).length;
+    const acc=rated.length?Math.round(wins/rated.length*100):null;
+    document.getElementById('s-total').textContent=matches.length;
+    document.getElementById('s-wins').textContent=wins;
+    const accEl=document.getElementById('s-acc');
+    accEl.textContent=acc!==null?acc+'%':'—';
+    accEl.style.color=acc===null?'var(--muted2)':acc>=60?'#4ade80':acc>=50?'#facc15':'#f87171';
+    updateAccuracy();
+    const list=document.getElementById('matchList');
+    if(matches.length===0){list.innerHTML='<div class="empty">Матчей нет.</div>';return;}
+    list.innerHTML=matches.map(m=>`
+        <div class="match-card" data-id="${m.id}">
+            <div class="match-header">
+                <div>
+                    <div class="match-teams">${m.teamA} — ${m.teamB}</div>
+                    <div style="display:flex;gap:6px;align-items:center;margin-top:3px;flex-wrap:wrap;">
+                        <span class="match-league-badge">${m.leagueDisplay || m.league || '?'}</span>
+                        <span class="match-formula-badge">${m.formulaEmoji || '📊'} ${m.formulaName || 'Стандартная'}</span>
+                        <span class="match-date">${m.date}</span>
+                    </div>
+                </div>
+                <button class="btn-del" onclick="deleteMatch(${m.id})">✕</button>
+            </div>
+            <div class="match-nums">
+                <div class="mnum"><div class="mnum-val">${m.half1}</div><div class="mnum-lbl">1-я пол.</div></div>
+                <div class="mnum"><div class="mnum-val">${m.half2}</div><div class="mnum-lbl">прогноз 2-й</div></div>
+                <div class="mnum"><div class="mnum-val">${m.total}</div><div class="mnum-lbl">прогноз</div></div>
+                <div class="mnum"><div class="mnum-val">${m.line}</div><div class="mnum-lbl">линия</div></div>
+            </div>
+            <div class="match-bet-row">
+                <div class="mbadge ${m.bet==='ТМ'?'bet-tm':'bet-tb'}">${m.bet}</div>
+                <input class="result-inp" placeholder="факт. итог" inputmode="decimal"
+                    value="${m.actual!=null?m.actual:''}"
+                    onblur="updateActual(${m.id},this.value)">
+                ${m.correct===true?'<div class="correct">✓</div>':m.correct===false?'<div class="wrong">✗</div>':'<div class="pending">ожидание</div>'}
+                ${m.miss!=null?`<div class="miss-badge">${m.miss>0?'+':''}${m.miss}</div>`:''}
+            </div>
+            <div class="match-actions" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <button class="btn-export" style="flex:1;margin-bottom:0;padding:8px;font-size:11px;" onclick="editMatch(${m.id})">✏️ Редактировать</button>
+                <button class="btn-export" style="flex:1;margin-bottom:0;padding:8px;font-size:11px;border-color:#f8717144;color:#f87171;" onclick="deleteMatch(${m.id})">🗑 Удалить</button>
+            </div>
+        </div>`).join('');
+}
+
+// ---- RENDER STATS ----
+function renderStats() {
+    const all = getMatches();
+    const rated = all.filter(m => m.correct !== null);
+
+    let cur=0,curType='',best=0;
+    for(let i=0;i<rated.length;i++){
+        if(i===0){cur=1;curType=rated[i].correct?'win':'loss';}
+        else if((rated[i].correct&&curType==='win')||(!rated[i].correct&&curType==='loss'))cur++;
+        else{cur=1;curType=rated[i].correct?'win':'loss';}
+        if(curType==='win'&&cur>best)best=cur;
+    }
+    const streakEl=document.getElementById('streakVal');
+    if(rated.length===0){streakEl.textContent='—';}
+    else{
+        const lastType=rated[0].correct?'win':'loss';
+        let streak=1;
+        for(let i=1;i<rated.length;i++){
+            if((rated[i].correct&&lastType==='win')||(!rated[i].correct&&lastType==='loss'))streak++;
+            else break;
+        }
+        streakEl.textContent=(lastType==='win'?'✓ ':' ✗ ')+streak+' подряд';
+        streakEl.style.color=lastType==='win'?'#4ade80':'#f87171';
+    }
+    document.getElementById('bestStreak').textContent=best||'—';
+
+    const formulaStats = {};
+    all.forEach(m => {
+        const f = m.formula || 'default';
+        const name = FORMULAS[f]?.name || f;
+        if (!formulaStats[f]) {
+            formulaStats[f] = {name: name, emoji: FORMULAS[f]?.emoji || '📊', total: 0, wins: 0};
+        }
+        formulaStats[f].total++;
+        if (m.correct === true) formulaStats[f].wins++;
+    });
+
+    const comparisonHtml = Object.keys(formulaStats).length === 0
+        ? '<div style="color:var(--muted2);font-size:13px;">Нет данных для сравнения</div>'
+        : Object.entries(formulaStats).map(([key, data]) => {
+            const acc = data.total > 0 ? Math.round(data.wins / data.total * 100) : 0;
+            const color = acc >= 60 ? 'good' : acc >= 50 ? 'mid' : 'bad';
+            return `<div class="formula-stat-card">
+                <div class="formula-stat-name">${data.emoji} ${data.name}</div>
+                <div class="formula-stat-value ${color}">${acc}%</div>
+                <div style="font-size:9px;color:var(--muted);">${data.wins}/${data.total}</div>
+            </div>`;
+        }).join('');
+
+    document.getElementById('formulaComparison').innerHTML = `
+        <div class="formula-stats">${comparisonHtml}</div>
+    `;
+
+    const leagues = getLeaguesData();
+    const leagueNames = Object.keys(leagues).filter(l => leagues[l].matches > 0 || l === 'NBA');
+    const grid = document.getElementById('leagueStatsGrid');
+    if (leagueNames.length === 0) {
+        grid.innerHTML = '<div style="color:var(--muted2);font-size:13px;">Нет данных по лигам</div>';
+    } else {
+        grid.innerHTML = leagueNames.map(l => {
+            const data = leagues[l];
+            return `<div class="league-stat-card">
+                <div class="league-stat-name">${l}</div>
+                <div class="league-stat-detail">Матчей: <span>${data.matches || 0}</span></div>
+                <div class="league-stat-detail">Точность: <span>${data.accuracy !== null ? data.accuracy + '%' : '—'}</span></div>
+                <div class="league-stat-detail">Коэф: <span>${data.factor ? data.factor.toFixed(3) : '1.000'}</span></div>
+                <div class="league-stat-detail">Сдвиг: <span>${data.shift ? (data.shift > 0 ? '+' : '') + data.shift.toFixed(1) : '0'}</span></div>
+            </div>`;
+        }).join('');
+    }
+
+    const tmMatches=rated.filter(m=>m.bet==='ТМ');
+    const tbMatches=rated.filter(m=>m.bet==='ТБ');
+    const tmWins=tmMatches.filter(m=>m.correct).length;
+    const tbWins=tbMatches.filter(m=>m.correct).length;
+    const tmAcc=tmMatches.length?Math.round(tmWins/tmMatches.length*100):null;
+    const tbAcc=tbMatches.length?Math.round(tbWins/tbMatches.length*100):null;
+    document.getElementById('typeAccuracy').innerHTML=`
+        <div class="dist-row">
+            <div class="dist-label" style="color:#4ade80;width:35px">ТМ</div>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${tmAcc||0}%;background:#4ade80;"></div></div>
+            <div class="dist-val">${tmAcc!==null?tmAcc+'%':'—'} <span style="font-size:9px;color:var(--muted)">(${tmMatches.length})</span></div>
+        </div>
+        <div class="dist-row">
+            <div class="dist-label" style="color:#f87171;width:35px">ТБ</div>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${tbAcc||0}%;background:#f87171;"></div></div>
+            <div class="dist-val">${tbAcc!==null?tbAcc+'%':'—'} <span style="font-size:9px;color:var(--muted)">(${tbMatches.length})</span></div>
+        </div>`;
+
+    const last20=rated.slice(0,20).reverse();
+    const barsEl=document.getElementById('chartBars');
+    const lblsEl=document.getElementById('chartLabels');
+    if(last20.length===0){barsEl.innerHTML='<div style="color:var(--muted2);font-size:12px">Нет данных</div>';return;}
+    let running=[];let w=0;
+    last20.forEach((m,i)=>{if(m.correct)w++;running.push(Math.round(w/(i+1)*100));});
+    const maxV=Math.max(...running,1);
+    barsEl.innerHTML=running.map((v,i)=>`<div class="chart-bar" style="height:${Math.round(v/maxV*100)}%;background:${v>=55?'#4ade80':v>=45?'#facc15':'#f87171'};"></div>`).join('');
+    lblsEl.innerHTML=last20.map((_,i)=>`<div class="chart-lbl">${i+1}</div>`).join('');
+
+    const tmCount=all.filter(m=>m.bet==='ТМ').length;
+    const tbCount=all.filter(m=>m.bet==='ТБ').length;
+    const total2=tmCount+tbCount||1;
+    document.getElementById('distribution').innerHTML=`
+        <div class="dist-row">
+            <div class="dist-label" style="color:#4ade80;width:35px">ТМ</div>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${Math.round(tmCount/total2*100)}%;background:#4ade80;"></div></div>
+            <div class="dist-val">${tmCount} <span style="font-size:9px;color:var(--muted)">(${Math.round(tmCount/total2*100)}%)</span></div>
+        </div>
+        <div class="dist-row">
+            <div class="dist-label" style="color:#f87171;width:35px">ТБ</div>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${Math.round(tbCount/total2*100)}%;background:#f87171;"></div></div>
+            <div class="dist-val">${tbCount} <span style="font-size:9px;color:var(--muted)">(${Math.round(tbCount/total2*100)}%)</span></div>
+        </div>`;
+
+    const withActual=all.filter(m=>m.actual!=null);
+    const avgPredicted=withActual.length?Math.round(withActual.reduce((s,m)=>s+m.total,0)/withActual.length*10)/10:null;
+    const avgActual=withActual.length?Math.round(withActual.reduce((s,m)=>s+m.actual,0)/withActual.length*10)/10:null;
+    const avgMiss=withActual.length?Math.round(withActual.reduce((s,m)=>s+Math.abs(m.miss||0),0)/withActual.length*10)/10:null;
+    document.getElementById('averages').innerHTML=`
+        <div class="dist-row" style="margin-bottom:10px">
+            <div style="flex:1;background:var(--bg);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent)">${avgPredicted??'—'}</div>
+                <div style="font-size:9px;color:var(--muted);margin-top:3px">СРЕДНЙ ПРОГНОЗ</div>
+            </div>
+            <div style="flex:1;background:var(--bg);border-radius:8px;padding:10px;text-align:center;margin-left:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#4ade80">${avgActual??'—'}</div>
+                <div style="font-size:9px;color:var(--muted);margin-top:3px">СРЕДНИЙ ФАКТ</div>
+            </div>
+            <div style="flex:1;background:var(--bg);border-radius:8px;padding:10px;text-align:center;margin-left:8px">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#facc15">±${avgMiss??'—'}</div>
+                <div style="font-size:9px;color:var(--muted);margin-top:3px">ПОГРЕШНОСТЬ</div>
+            </div>
+        </div>`;
+}
+
+// ---- ACCURACY ----
+function updateAccuracy(){
+    const matches=getMatches();
+    const rated=matches.filter(m=>m.correct!==null);
+    const wins=rated.filter(m=>m.correct).length;
+    const acc=rated.length?Math.round(wins/rated.length*100):null;
+    const el=document.getElementById('accNum');
+    el.textContent=acc!==null?acc+'%':'—';
+    el.style.color=acc===null?'var(--muted2)':acc>=60?'#4ade80':acc>=50?'#facc15':'#f87171';
+    document.getElementById('accSub').textContent=rated.length>0?`${wins} из ${rated.length} матчей`:'нет данных';
+}
+
+// ---- JSON EXPORT/IMPORT ----
+function exportFullJSON() {
+    const data = {
+        matches: getMatches(),
+        learning: getLearningState(),
+        leagues: getLeaguesData(),
+        formula: getFormulaConfig(),
+        leagueAvg: LEAGUE_AVG,
+        theme: localStorage.getItem('impulse_theme') || 'dark',
+        exported: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'impulse_backup_' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    playSound('save');
+}
+
+function importFullJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            if (data.matches) localStorage.setItem('impulse_matches', JSON.stringify(data.matches));
+            if (data.learning) localStorage.setItem('impulse_learning', JSON.stringify(data.learning));
+            if (data.leagues) saveLeaguesData(data.leagues);
+            if (data.formula) {
+                saveFormulaConfig(data.formula);
+                const config = data.formula;
+                document.getElementById('alphaMode').value = config.alphaMode || 'auto';
+                document.getElementById('alphaValue').value = config.alphaValue || 1;
+                document.getElementById('deltaMode').value = config.deltaMode || 'auto';
+                document.getElementById('deltaValue').value = config.deltaValue || 0;
+                document.getElementById('pressMode').value = config.pressMode || 'auto';
+                document.getElementById('pressValue').value = config.pressValue || 0.5;
+                document.getElementById('betaFactor').value = config.betaFactor || 1;
+                document.getElementById('gammaShift').value = config.gammaShift || 0;
+                currentFormula = config.formula || 'default';
+            }
+            if (data.leagueAvg) {
+                LEAGUE_AVG = data.leagueAvg;
+                localStorage.setItem('impulse_league_avg', data.leagueAvg);
+                document.getElementById('leagueAvg').value = LEAGUE_AVG;
+            }
+            if (data.theme) setTheme(data.theme);
+            alert('✅ Бэкап восстановлен! Страница будет обновлена.');
+            location.reload();
+        } catch(err) {
+            alert('❌ Ошибка: неверный формат файла');
+        }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+// ---- TEXT EXPORT ----
+function exportData(){
+    const matches=getMatches();
+    const rated=matches.filter(m=>m.correct!==null);
+    const wins=rated.filter(m=>m.correct).length;
+    const acc=rated.length?Math.round(wins/rated.length*100):'—';
+    const state=getLearningState();
+    let text=`ИМПУЛЬС — СТАТИСТИКА (сравнение формул)\nДата: ${new Date().toLocaleDateString('ru')}\nВсего: ${matches.length} | Верно: ${wins} | Точность: ${acc}%\n\n`;
+
+    const formulaStats = {};
+    matches.forEach(m => {
+        const f = m.formula || 'default';
+        const name = FORMULAS[f]?.name || f;
+        if (!formulaStats[f]) {
+            formulaStats[f] = {name: name, total: 0, wins: 0};
+        }
+        formulaStats[f].total++;
+        if (m.correct === true) formulaStats[f].wins++;
+    });
+    text += `СТАТИСТИКА ПО ФОРМУЛАМ:\n`;
+    for (const [key, data] of Object.entries(formulaStats)) {
+        const acc2 = data.total > 0 ? Math.round(data.wins / data.total * 100) : 0;
+        text += `  ${data.name}: ${data.wins}/${data.total} (${acc2}%)\n`;
+    }
+
+    text += `\nМАТЧИ:\n─────────────────────\n`;
+    matches.forEach((m,i)=>{
+        text+=`${i+1}. ${m.date} | ${m.leagueDisplay || m.league || '?'} | ${m.teamA} — ${m.teamB}\n`;
+        text+=`   Формула: ${m.formulaEmoji || '📊'} ${m.formulaName || 'Стандартная'}\n`;
+        text+=`   1-я пол: ${m.half1} | Прогноз: ${m.total} | Линия: ${m.line}\n`;
+        text+=`   Ставка: ${m.bet} | Факт: ${m.actual??'—'} | ${m.correct===true?'✓ ВЕРНО':m.correct===false?'✗ НЕВЕРНО':'— ожидание'}\n`;
+        text+=`─────────────────────\n`;
+    });
+    document.getElementById('exportText').textContent=text;
+    document.getElementById('exportBox').classList.add('show');
+}
+
+function copyExport(){
+    const text=document.getElementById('exportText').textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('✓ Скопировано!'));}
+    else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('✓ Скопировано!');}
+}
+
+// ---- DOWNLOAD WITH DATA ----
+function setupDownload() {
+    const link = document.getElementById('downloadLink');
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const data = {
+            matches: getMatches(),
+            learning: getLearningState(),
+            leagues: getLeaguesData(),
+            formula: getFormulaConfig(),
+            leagueAvg: LEAGUE_AVG,
+            theme: localStorage.getItem('impulse_theme') || 'dark'
+        };
+
+        const script = document.createElement('script');
+        script.id = 'embeddedData';
+        script.textContent = 'window.embeddedData = ' + JSON.stringify(data) + ';';
+        document.head.appendChild(script);
+
+        const html = document.documentElement.outerHTML;
+        const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'impulse_basketball_learned.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const tempScript = document.getElementById('embeddedData');
+        if (tempScript) tempScript.remove();
+    });
+}
+
+// ---- ИНИЦИАЛИЗАЦИЯ С ВОССТАНОВЛЕНИЕМ ДАННЫХ ----
+function restoreFromEmbedded() {
+    if (window.embeddedData) {
+        const data = window.embeddedData;
+        try {
+            if (data.matches) localStorage.setItem('impulse_matches', JSON.stringify(data.matches));
+            if (data.learning) localStorage.setItem('impulse_learning', JSON.stringify(data.learning));
+            if (data.leagues) saveLeaguesData(data.leagues);
+            if (data.formula) {
+                saveFormulaConfig(data.formula);
+                const config = data.formula;
+                document.getElementById('alphaMode').value = config.alphaMode || 'auto';
+                document.getElementById('alphaValue').value = config.alphaValue || 1;
+                document.getElementById('deltaMode').value = config.deltaMode || 'auto';
+                document.getElementById('deltaValue').value = config.deltaValue || 0;
+                document.getElementById('pressMode').value = config.pressMode || 'auto';
+                document.getElementById('pressValue').value = config.pressValue || 0.5;
+                document.getElementById('betaFactor').value = config.betaFactor || 1;
+                document.getElementById('gammaShift').value = config.gammaShift || 0;
+                currentFormula = config.formula || 'default';
+            }
+            if (data.leagueAvg) {
+                LEAGUE_AVG = data.leagueAvg;
+                localStorage.setItem('impulse_league_avg', data.leagueAvg);
+                document.getElementById('leagueAvg').value = LEAGUE_AVG;
+            }
+            if (data.theme) setTheme(data.theme);
+            console.log('✅ Данные восстановлены из встроенного файла');
+        } catch(e) {
+            console.warn('Ошибка восстановления данных:', e);
+        }
+        delete window.embeddedData;
+    }
+}
+
+// ---- INIT ----
+document.getElementById('leagueAvg').value = LEAGUE_AVG;
+document.getElementById('soundEnabled').checked = soundEnabled;
+document.getElementById('soundStatus').textContent = soundEnabled ? 'активны' : 'отключены';
+
+const config2 = getFormulaConfig();
+currentFormula = config2.formula || 'default';
+document.getElementById('alphaMode').value = config2.alphaMode || 'auto';
+document.getElementById('alphaValue').value = config2.alphaValue || 1;
+document.getElementById('deltaMode').value = config2.deltaMode || 'auto';
+document.getElementById('deltaValue').value = config2.deltaValue || 0;
+document.getElementById('pressMode').value = config2.pressMode || 'auto';
+document.getElementById('pressValue').value = config2.pressValue || 0.5;
+document.getElementById('betaFactor').value = config2.betaFactor || 1;
+document.getElementById('gammaShift').value = config2.gammaShift || 0;
+document.getElementById('activeFormulaName').textContent = FORMULAS[currentFormula]?.name || 'Стандартная';
+document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+const btn2 = document.querySelector(`.preset-btn[onclick*="${currentFormula}"]`);
+if (btn2) btn2.classList.add('active');
+updateFormulaDisplay(currentFormula);
+
+restoreFromEmbedded();
+restoreInputData();
+updateAccuracy();
+updateLearningBlock();
+setupDownload();
+</script>
+</body>
+</html>
